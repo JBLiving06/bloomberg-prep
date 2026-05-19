@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solo's Bloomberg Fellowship Prep — Market Literacy Diagnostic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --panel: #131313;
+    --panel-2: #1a1a1a;
+    --ink: #e8e3d8;
+    --ink-dim: #8a8275;
+    --ink-faint: #4a463c;
+    --amber: #ff8c00;
+    --amber-bright: #ffa726;
+    --amber-glow: rgba(255, 140, 0, 0.15);
+    --green: #6ec07a;
+    --red: #d4574e;
+    --border: #2a2a2a;
+    --border-bright: #3a3a3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 17px; line-height: 1.6; min-height: 100vh; }
+  body { background-image: radial-gradient(circle at 20% 10%, rgba(255, 140, 0, 0.04), transparent 50%), radial-gradient(circle at 80% 80%, rgba(255, 140, 0, 0.03), transparent 60%); }
+  .container { max-width: 820px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 48px; }
+  .ticker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--amber); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .ticker-dot { width: 8px; height: 8px; background: var(--amber); border-radius: 50%; box-shadow: 0 0 12px var(--amber); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  h1 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+  h1 .accent { font-style: italic; color: var(--amber); font-weight: 400; }
+  .subhead { color: var(--ink-dim); font-size: 17px; max-width: 620px; font-style: italic; }
+  .meta { margin-top: 24px; display: flex; gap: 32px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.08em; text-transform: uppercase; }
+  .meta span strong { color: var(--ink); font-weight: 500; }
+  .question { background: var(--panel); border: 1px solid var(--border); padding: 32px 36px; margin-bottom: 20px; position: relative; transition: border-color 0.2s ease; }
+  .question:hover { border-color: var(--border-bright); }
+  .question.answered { border-left: 2px solid var(--amber); }
+  .q-number { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--amber); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .q-tag { color: var(--ink-faint); font-weight: 400; }
+  .q-text { font-size: 19px; font-weight: 500; line-height: 1.45; margin-bottom: 20px; color: var(--ink); }
+  .q-context { font-size: 14px; color: var(--ink-dim); font-style: italic; margin-bottom: 20px; padding-left: 16px; border-left: 2px solid var(--ink-faint); }
+  .options { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .option { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; background: var(--panel-2); border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.45; }
+  .option:hover { background: #1f1f1f; border-color: var(--border-bright); }
+  .option.selected { border-color: var(--amber); background: var(--amber-glow); }
+  .option-letter { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--amber); background: rgba(255, 140, 0, 0.1); border: 1px solid var(--amber); width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .option.selected .option-letter { background: var(--amber); color: var(--bg); }
+  .short-answer { width: 100%; background: var(--panel-2); border: 1px solid var(--border); color: var(--ink); font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.6; padding: 16px 18px; min-height: 120px; resize: vertical; transition: border-color 0.15s ease; }
+  .short-answer:focus { outline: none; border-color: var(--amber); }
+  .short-answer::placeholder { color: var(--ink-faint); font-style: italic; }
+  .submit-row { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .progress { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-dim); letter-spacing: 0.08em; }
+  .progress strong { color: var(--amber); font-weight: 500; }
+  button.submit { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; background: var(--amber); color: var(--bg); border: none; padding: 16px 32px; cursor: pointer; transition: all 0.15s ease; }
+  button.submit:hover { background: var(--amber-bright); box-shadow: 0 0 20px rgba(255, 140, 0, 0.4); }
+  button.submit:disabled { background: var(--panel); color: var(--ink-faint); cursor: not-allowed; box-shadow: none; }
+  .results { display: none; }
+  .results.show { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .score-panel { background: var(--panel); border: 1px solid var(--amber); padding: 40px; margin-bottom: 40px; text-align: center; position: relative; overflow: hidden; }
+  .score-panel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, var(--amber-glow), transparent 60%); pointer-events: none; }
+  .score-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--amber); margin-bottom: 16px; position: relative; }
+  .score-value { font-family: 'Fraunces', serif; font-size: 84px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; position: relative; }
+  .score-value .denom { color: var(--ink-faint); font-size: 48px; }
+  .score-tier { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em; color: var(--ink-dim); margin-top: 16px; text-transform: uppercase; position: relative; }
+  .score-commentary { font-family: 'Fraunces', serif; font-style: italic; color: var(--ink); font-size: 16px; margin-top: 20px; max-width: 520px; margin-left: auto; margin-right: auto; position: relative; }
+  .review-header { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--amber); margin-bottom: 24px; text-transform: uppercase; }
+  .review-item { background: var(--panel); border: 1px solid var(--border); padding: 28px 32px; margin-bottom: 16px; }
+  .review-item.correct { border-left: 3px solid var(--green); }
+  .review-item.incorrect { border-left: 3px solid var(--red); }
+  .review-item.short { border-left: 3px solid var(--amber); }
+  .review-q { font-size: 17px; font-weight: 500; margin-bottom: 12px; }
+  .review-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 10px; display: flex; gap: 16px; }
+  .review-meta .verdict-correct { color: var(--green); }
+  .review-meta .verdict-incorrect { color: var(--red); }
+  .review-meta .verdict-short { color: var(--amber); }
+  .your-answer { font-size: 14px; color: var(--ink-dim); margin-bottom: 10px; padding: 10px 14px; background: var(--panel-2); border-left: 2px solid var(--ink-faint); }
+  .your-answer strong { color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+  .correct-answer { font-size: 15px; margin-bottom: 14px; padding: 12px 14px; background: rgba(110, 192, 122, 0.08); border-left: 2px solid var(--green); }
+  .correct-answer strong { color: var(--green); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+  .explanation { font-size: 15px; line-height: 1.7; color: var(--ink-dim); margin-top: 12px; font-style: italic; }
+  .explanation strong { color: var(--ink); font-style: normal; font-weight: 500; }
+  .restart { margin-top: 40px; text-align: center; }
+  .restart button { background: transparent; border: 1px solid var(--border-bright); color: var(--ink-dim); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 14px 28px; cursor: pointer; transition: all 0.15s ease; }
+  .restart button:hover { border-color: var(--amber); color: var(--amber); }
+  .hide { display: none !important; }
+  @media (max-width: 640px) { .container { padding: 32px 16px 64px; } h1 { font-size: 32px; } .question { padding: 24px 20px; } .review-item { padding: 20px; } .score-value { font-size: 64px; } .score-value .denom { font-size: 36px; } .meta { gap: 16px; flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="ticker">
+      <span class="ticker-dot"></span>
+      <span>SOLO'S BLOOMBERG HBCU FELLOWSHIP PREP // MARKET LITERACY DIAGNOSTIC</span>
+    </div>
+    <h1>Solo, how well do you read <span class="accent">the markets</span>?</h1>
+    <p class="subhead">A diagnostic built for your Bloomberg HBCU Fellowship prep. Sixteen questions calibrated to where markets stand in May 2026 — twelve multiple choice, four short answer. Take it seriously, learn from the explanations, and walk into that interview ready.</p>
+    <div class="meta">
+      <span>DATE / <strong>19 MAY 2026</strong></span>
+      <span>QUESTIONS / <strong>16</strong></span>
+      <span>EST. TIME / <strong>20 MIN</strong></span>
+    </div>
+  </header>
+  <main id="quiz"></main>
+  <div class="submit-row" id="submitRow">
+    <div class="progress"><span id="progressCount">0</span><strong>/12</strong> answered</div>
+    <button class="submit" id="submitBtn" disabled>Submit & Reveal Answers</button>
+  </div>
+  <div class="results" id="results">
+    <div class="score-panel">
+      <div class="score-label">MULTIPLE CHOICE SCORE</div>
+      <div class="score-value"><span id="scoreNum">0</span><span class="denom">/12</span></div>
+      <div class="score-tier" id="scoreTier">—</div>
+      <div class="score-commentary" id="scoreCommentary"></div>
+    </div>
+    <div class="review-header">// Answer Review</div>
+    <div id="review"></div>
+    <div class="restart"><button onclick="location.reload()">↻ Restart Quiz</button></div>
+  </div>
+</div>
+<script>
+const questions=[{id:1,type:'mc',tag:'INTEREST RATES',q:"Where does the federal funds rate target range stand right now, in May 2026?",context:"The Fed sets a target range, not a single number. This is the rate that anchors everything else in fixed income.",options:["5.25% to 5.50%","4.25% to 4.50%","3.50% to 3.75%","2.75% to 3.00%"],correct:2,explanation:"The FOMC has held the target range at <strong>3.50% to 3.75%</strong> for three consecutive meetings as of April 2026. The Fed cut from a peak of 5.25–5.50% through 2024 and 2025 but paused as Middle East conflict drove energy prices higher and complicated the inflation picture. Knowing the current rate within 25 basis points is the price of admission for any markets conversation."},{id:2,type:'mc',tag:'CENTRAL BANKING',q:"Jerome Powell's term as Fed Chair ended on May 15, 2026. Who has been nominated to succeed him?",options:["Lael Brainard","Kevin Warsh","Stephen Miran","John Williams"],correct:1,explanation:"<strong>Kevin Warsh</strong>, a former Fed Governor (2006-2011) and longtime Trump favorite, is the nominee. The transition matters because markets price in expectations about how a new Chair will run policy, particularly whether the Fed will resume rate cuts under new leadership. Watching the first FOMC meeting under a new Chair is one of the highest-attention moments in any macro calendar."},{id:3,type:'mc',tag:'INDEX FUNDS',q:"What is an index fund, in one sentence?",options:["A fund managed by a star portfolio manager who picks stocks they expect to beat the market","A fund that tracks the performance of a specified market index by holding the same securities in roughly the same proportions","A fund that invests only in companies that pay dividends","A fund that uses leverage to amplify returns on a basket of stocks"],correct:1,explanation:"An <strong>index fund</strong> holds the securities in a specified index (like the S&P 500) in their proper weights, with the goal of matching the index's return rather than beating it. This is passive investing. The breakthrough insight, which Vanguard's Jack Bogle made mainstream in the 1970s, is that most active managers do not beat the market after fees, so paying low fees to match the market is a better long-term strategy for most investors."},{id:4,type:'mc',tag:'EARNINGS',q:"What is an earnings call?",options:["A regulatory filing companies make quarterly with the SEC disclosing their financial results","A telephone meeting between a CEO and their largest shareholder","A quarterly conference call where company executives discuss the most recent earnings report and take questions from analysts","An internal call between a company's CFO and their auditors before earnings are released"],correct:2,explanation:"An <strong>earnings call</strong> is the quarterly conference call, usually held within a day or two of the earnings release, where the CEO and CFO discuss the quarter's results, provide forward guidance, and take live questions from Wall Street analysts. Transcripts are public. They are one of the richest sources of signal in markets."},{id:5,type:'mc',tag:'AI MARKETS',q:"Nvidia currently trades at roughly what forward price-to-earnings multiple?",context:"Forward P/E means stock price divided by expected earnings over the next 12 months. The S&P 500 averages about 22x.",options:["Around 12x, similar to a value stock","Around 25x, slightly above the market average","Around 45x, a meaningful premium to the market","Around 200x, comparable to Cisco at the peak of the dot-com bubble"],correct:2,explanation:"Nvidia trades at <strong>roughly 45x forward earnings</strong> in May 2026. This is a real premium to the market's 22x, but bulls argue it is justified by expected earnings growth of around 53% annually through fiscal 2028."},{id:6,type:'mc',tag:'OIL',q:"Brent crude oil is currently trading around what price per barrel?",context:"Brent is the global benchmark. WTI is the US benchmark and typically trades a few dollars below Brent.",options:["Around $65 per barrel","Around $85 per barrel","Around $110 per barrel","Around $160 per barrel"],correct:2,explanation:"Brent is trading <strong>around $110 per barrel</strong> as of mid-May 2026, up roughly 50% from pre-conflict levels in February. The Strait of Hormuz has been effectively closed since early March following the US-Israel-Iran conflict."},{id:7,type:'mc',tag:'GEOPOLITICS',q:"Why does the Strait of Hormuz matter so much for global oil markets?",options:["It is the world's largest oil-producing region","It is the shipping chokepoint through which roughly 20% of global oil supply transits","It contains the largest known untapped oil reserves","It is where the world's oil futures contracts are settled"],correct:1,explanation:"The Strait of Hormuz is a <strong>shipping chokepoint</strong> between Iran and Oman, about 21 miles wide at its narrowest, through which tankers carry roughly 20% of the world's seaborne oil supply."},{id:8,type:'mc',tag:'BUBBLE FEARS',q:"Which of the following is the strongest argument that today's AI rally is NOT a bubble like the 1999-2000 dot-com boom?",options:["AI stocks have only gone up, while dot-com stocks went up and then crashed","Today's AI leaders like Nvidia and Microsoft generate real profits and cash flow, while many dot-com era companies were unprofitable and burning cash","Interest rates are higher today, which means investors are being more rational","There are fewer publicly traded AI companies than there were dot-com companies"],correct:1,explanation:"The strongest distinction is <strong>profitability</strong>. Nvidia generated $213 billion in fiscal 2026 revenue with massive margins; Microsoft, Alphabet, and Meta are all earning record profits. By contrast, many 1999 darlings like Pets.com or Webvan went public with no profits and no plausible path to them."},{id:9,type:'mc',tag:'YIELD CURVE',q:"When financial journalists say 'the yield curve has inverted,' what does that mean?",options:["Bond prices have fallen sharply","Short-term Treasury yields are higher than long-term Treasury yields, which historically often precedes a recession","The stock market has declined for two consecutive quarters","The Federal Reserve has raised interest rates"],correct:1,explanation:"An <strong>inverted yield curve</strong> means short-term Treasury yields (say, the 2-year) are higher than long-term yields (say, the 10-year). Yield curve inversions have preceded most US recessions over the last fifty years."},{id:10,type:'mc',tag:'MARKET STRUCTURE',q:"What does it mean when someone says the S&P 500 is 'cap-weighted'?",options:["Each of the 500 companies counts equally toward the index value","The index is capped at 500 companies and rebalanced annually","Each company's weight in the index is proportional to its total market capitalization, so larger companies move the index more","The index excludes companies whose stock price exceeds a certain cap"],correct:2,explanation:"<strong>Cap-weighting</strong> means a company's influence on the index is proportional to its market value. Apple, Microsoft, Nvidia, Amazon, Alphabet, and Meta together now drive roughly 30% of the S&P 500's daily move."},{id:11,type:'mc',tag:'INFLATION',q:"The Fed's stated inflation target is 2%. Why do they target 2% rather than 0%?",options:["Because 2% is the long-run historical average inflation rate","Because a small positive inflation rate gives the Fed room to cut interest rates in a recession and reduces the risk of deflation, which is harder to escape","Because Congress mandates a 2% inflation target by law","Because the 2% target is set by the IMF for all major central banks"],correct:1,explanation:"The Fed targets 2% because <strong>a little inflation is a buffer against deflation</strong>, which is genuinely dangerous. Deflation makes debts harder to repay, freezes spending, and is hard to escape once entrenched."},{id:12,type:'mc',tag:'BLOOMBERG TERMINAL',q:"What is the Bloomberg Terminal, and why does it cost roughly $25,000 per user per year?",options:["A trading platform that executes stock orders for a per-trade fee","A consumer financial news subscription, similar to a more expensive WSJ digital subscription","A specialized workstation that combines real-time market data, news, analytics, and a messaging network used by virtually every institutional trader, analyst, and financial journalist","A database of historical stock prices used primarily by academic researchers"],correct:2,explanation:"The <strong>Terminal</strong> is the desk-mounted software that combines live market data across every asset class, news from Bloomberg's 2,700-person newsroom, sophisticated analytics, and Instant Bloomberg messaging. The $25,000 per year is high because the network effect is real."},{id:13,type:'short',tag:'POINT OF VIEW',q:"Pick a publicly traded company you find interesting. In 3-5 sentences, explain what they do, how they make money, and one risk to their business you would watch.",context:"There is no right answer here. The goal is to see whether you can hold a company in your head with some specificity. Senior Bloomberg professionals will ask versions of this question over coffee.",explanation:"<strong>What good answers look like:</strong> They name a specific business model, not just 'they sell software.' They identify one revenue stream and roughly how big it is. They name a risk that is real and current, not generic."},{id:14,type:'short',tag:'POINT OF VIEW',q:"Are we in an AI bubble? Take a position in 3-5 sentences. What would change your mind?",context:"There is no right answer. Bloomberg interviewers care less about which side you take than about whether you can defend it and stay intellectually honest about what would falsify your view.",explanation:"<strong>What good answers look like:</strong> They commit to a position rather than hedging. They name specific evidence. They identify a real falsification condition."},{id:15,type:'short',tag:'CURRENT EVENTS',q:"What is one story in markets this week (May 2026) that you find genuinely interesting, and why?",context:"This is what mentors will ask you in casual conversation. The 'why' matters more than the 'what.'",explanation:"<strong>What good answers look like:</strong> They name something specific, not 'the Fed.' They explain why this particular story matters to them."},{id:16,type:'short',tag:'SELF-AWARENESS',q:"What's one thing about financial markets that you actively don't understand yet but want to? Be specific.",context:"This is the secret test. The willingness to name what you don't know is the most important quality in a young professional in finance.",explanation:"<strong>What good answers look like:</strong> They name something specific. The worst answer is 'I think I understand everything pretty well.' The best answer surfaces a real gap and signals a learning posture."}];
+const tierData=[{min:0,max:4,label:'STARTING LINE',commentary:"You're early. The good news: every senior person in finance started at zero. The path forward is the daily reading habit and Bloomberg Market Concepts. Don't skip the fundamentals to chase headlines."},{min:5,max:7,label:'BUILDING FLUENCY',commentary:"You have the scaffolding. The next move is to deepen one or two areas and develop a real point of view on one company. Conviction with humility is the goal."},{min:8,max:10,label:'CONVERSATIONALLY FLUENT',commentary:"Strong baseline. You can hold your own at the welcome dinner. The short-answer responses are where you'll separate yourself from the cohort."},{min:11,max:12,label:'BLOOMBERG-READY',commentary:"You're walking in prepared. Now the work shifts from knowing the answers to asking the better questions. The mentors will notice immediately."}];
+const quizEl=document.getElementById('quiz'),submitBtn=document.getElementById('submitBtn'),progressCount=document.getElementById('progressCount'),submitRow=document.getElementById('submitRow'),resultsEl=document.getElementById('results'),reviewEl=document.getElementById('review'),answers={};
+questions.forEach((q)=>{const div=document.createElement('div');div.className='question';div.id=`q-${q.id}`;let inner=`<div class="q-number"><span>Q.${String(q.id).padStart(2,'0')}</span><span class="q-tag">${q.tag}</span></div><div class="q-text">${q.q}</div>`;if(q.context)inner+=`<div class="q-context">${q.context}</div>`;if(q.type==='mc'){inner+='<ul class="options">';q.options.forEach((opt,i)=>{const letter=String.fromCharCode(65+i);inner+=`<li class="option" data-q="${q.id}" data-i="${i}"><span class="option-letter">${letter}</span><span>${opt}</span></li>`;});inner+='</ul>';}else{inner+=`<textarea class="short-answer" data-q="${q.id}" placeholder="Write your answer here. There is no scoring on short answers; you will see commentary on what good answers look like when you submit."></textarea>`;}div.innerHTML=inner;quizEl.appendChild(div);});
+document.querySelectorAll('.option').forEach(opt=>{opt.addEventListener('click',()=>{const qId=parseInt(opt.dataset.q),choice=parseInt(opt.dataset.i);document.querySelectorAll(`.option[data-q="${qId}"]`).forEach(o=>o.classList.remove('selected'));opt.classList.add('selected');document.getElementById(`q-${qId}`).classList.add('answered');answers[qId]=choice;updateProgress();});});
+document.querySelectorAll('.short-answer').forEach(ta=>{ta.addEventListener('input',()=>{const qId=parseInt(ta.dataset.q);answers[qId]=ta.value;if(ta.value.trim().length>0)document.getElementById(`q-${qId}`).classList.add('answered');else document.getElementById(`q-${qId}`).classList.remove('answered');});});
+function updateProgress(){const mcQs=questions.filter(q=>q.type==='mc'),answeredMC=mcQs.filter(q=>answers[q.id]!==undefined).length;progressCount.textContent=answeredMC;submitBtn.disabled=answeredMC<mcQs.length;}
+submitBtn.addEventListener('click',()=>{let score=0;questions.forEach(q=>{if(q.type==='mc'&&answers[q.id]===q.correct)score++;});document.getElementById('scoreNum').textContent=score;const tier=tierData.find(t=>score>=t.min&&score<=t.max);document.getElementById('scoreTier').textContent=tier.label;document.getElementById('scoreCommentary').textContent=tier.commentary;let reviewHTML='';questions.forEach(q=>{if(q.type==='mc'){const userChoice=answers[q.id],isCorrect=userChoice===q.correct,userLetter=userChoice!==undefined?String.fromCharCode(65+userChoice):'—',correctLetter=String.fromCharCode(65+q.correct);reviewHTML+=`<div class="review-item ${isCorrect?'correct':'incorrect'}"><div class="review-meta"><span>Q.${String(q.id).padStart(2,'0')} // ${q.tag}</span><span class="${isCorrect?'verdict-correct':'verdict-incorrect'}">${isCorrect?'✓ CORRECT':'✗ INCORRECT'}</span></div><div class="review-q">${q.q}</div><div class="your-answer"><strong>Your answer / </strong>${userLetter}. ${userChoice!==undefined?q.options[userChoice]:'No answer'}</div>${!isCorrect?`<div class="correct-answer"><strong>Correct answer / </strong>${correctLetter}. ${q.options[q.correct]}</div>`:''}<div class="explanation">${q.explanation}</div></div>`;}else{const userText=answers[q.id]||'';reviewHTML+=`<div class="review-item short"><div class="review-meta"><span>Q.${String(q.id).padStart(2,'0')} // ${q.tag}</span><span class="verdict-short">⚑ SHORT ANSWER</span></div><div class="review-q">${q.q}</div><div class="your-answer"><strong>Your answer / </strong>${userText?userText:'(no response)'}</div><div class="explanation">${q.explanation}</div></div>`;}});reviewEl.innerHTML=reviewHTML;document.getElementById('quiz').classList.add('hide');submitRow.classList.add('hide');resultsEl.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
